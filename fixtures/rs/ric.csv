@@ -1,0 +1,24 @@
+KATEGORIJA;NAZIV KATEGORIJE;Naziv proizvoda;Robna marka;Barkod proizvoda;Jedinica mere;Naziv trgovca - formata;Datum cenovnika;Redovna cena;Cena po jedinici mere;Snižena cena;Datum početka sniženja;Datum kraja sniženja;Stopa PDV;VRSTA_CENOVNIKA
+11;Slatki konditori i cerealije;Plazma 400g #12 Bambi ;;8600043039788;kom;RIČ;01-09-2026;409.99;;;;;20;MESECNI_PRESEK
+11;Slatki konditori i cerealije;Plazma 400g #12 Bambi;;8600043039788;kom;RIČ;12-11-2026;409.99;0;349.99;01-11-2026;30-11-2026;20;VAZECI_CENOVNIK
+11;Slatki konditori i cerealije;Milka alpine milk 250g #17 Mondele M;;7622202257827;kom;RIČ;01-09-2026;499.99;;;;;20;MESECNI_PRESEK
+11;Slatki konditori i cerealije;Milka alpine milk 250g #17 Mondele;;7622202257827;kom;RIČ;12-11-2026;499.99;0;449.99;01-11-2026;30-11-2026;20;VAZECI_CENOVNIK
+1;Mleko, mlečni i mešoviti proizvodi, jaja;Jogurt Kravica 2.8%mm 1kg.Pet #6 Imlek 92311;;8601500128885;kom;RIČ;12-11-2026;164.99;0;0; ; ;10;VAZECI_CENOVNIK
+1;Mleko, mlečni i mešoviti proizvodi, jaja;Mleko KRAVICA 1.5%mm 1000ml #12;;8601500115908;kom;RIČ;01-09-2026;109.99;;;;;10;MESECNI_PRESEK
+1;Mleko, mlečni i mešoviti proizvodi, jaja;Mleko KRAVICA 1.5%mm 1000ml #12;;8601500115908;kom;RIČ;12-11-2026;119.99;0;0; ; ;10;VAZECI_CENOVNIK
+15;Ulja i masti;Jestivo ulje 1l Dijamant #15/750;;8600498170029;kom;RIČ;01-09-2026;209.99;;;;;10;MESECNI_PRESEK
+15;Ulja i masti;Jestivo ulje 1l Dijamant #15/750;;8600498170029;kom;RIČ;12-11-2026;209.99;0;0; ; ;10;VAZECI_CENOVNIK
+13;Brašno, dodaci za pečenje i kolače i praškasti proizvodi;Brasno T-400 meko 1kg #10/720 Danubius ;;8601300046013;kg;RIČ;01-09-2026;79.99;;;;;10;MESECNI_PRESEK
+13;Brašno, dodaci za pečenje i kolače i praškasti proizvodi;Brasno T-400 meko 1kg #10/720 Danubius;;8601300046013;kg;RIČ;12-11-2026;79.99;0;0; ; ;10;VAZECI_CENOVNIK
+18;Supe, so, začini i prilozi jelima;Vegeta vrecica 400g #12 Podravka ;;3850104260872;kom;RIČ;01-09-2026;374.99;;;;;20;MESECNI_PRESEK
+18;Supe, so, začini i prilozi jelima;Vegeta vrecica 400g #12 Podravka;;3850104260872;kom;RIČ;12-11-2026;374.99;0;0; ; ;20;VAZECI_CENOVNIK
+14;Testenine i kore;Barilla Spaghetti 500g #24 ;;8076800195057;kom;RIČ;01-09-2026;189.99;;;;;20;MESECNI_PRESEK
+14;Testenine i kore;Barilla Spaghetti 500g #24;;8076800195057;kom;RIČ;12-11-2026;189.99;0;0; ; ;20;VAZECI_CENOVNIK
+10;Slani konditori;Smoki 50g #40/2160 Stark M;;8600939506912;kom;RIČ;01-09-2026;49.99;;;;;20;MESECNI_PRESEK
+10;Slani konditori;Smoki 50g #40/2160 Stark;;8600939506912;kom;RIČ;12-11-2026;49.99;0;0; ; ;20;VAZECI_CENOVNIK
+19;Kućna hemija;Fairy Lemon 1.35l. #9;;8700216550758;kom;RIČ;01-09-2026;539.99;;;;;20;MESECNI_PRESEK
+19;Kućna hemija;Fairy Lemon 1.35l. #9;;8700216550758;kom;RIČ;12-11-2026;539.99;0;0; ; ;20;VAZECI_CENOVNIK
+21;Lična higijena i kozmetika;Colgate Triple action 125ml. #12;;7891024128831;kom;RIČ;01-09-2026;279.99;;;;;20;MESECNI_PRESEK
+21;Lična higijena i kozmetika;Colgate Triple action 125ml. #12;;7891024128831;kom;RIČ;12-11-2026;199.99;0;0; ; ;20;VAZECI_CENOVNIK
+8;Sveže i prerađeno meso;Argeta kokosija pasteta 95g #12;;3838975567009;kom;RIČ;01-09-2026;129.99;;;;;20;MESECNI_PRESEK
+8;Sveže i prerađeno meso;Argeta kokosija pasteta 95g #12;;3838975567009;kom;RIČ;12-11-2026;129.99;0;0; ; ;20;VAZECI_CENOVNIK
