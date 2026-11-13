@@ -4,7 +4,7 @@ Grocery price comparison built on official, machine-readable retailer price list
 Search a product or scan its barcode and see what it costs in every chain today,
 whether it is on sale, how its price moved, and where your whole basket is cheapest.
 
-**Live demo:** https://armincoder.github.io/cijenko/
+**Live demo:** https://armincoder.github.io/Cijenko/
 
 The demo uses Serbia's open price data, where large retailers must publish their full
 price lists since 1 September 2026. The app is built for Bosnia and Herzegovina, which

@@ -17,7 +17,7 @@ export default function About() {
       <p>Kada isti podaci postanu dostupni u Bosni i Hercegovini, aplikacija prelazi na njih bez izmjena u izgledu: mijenja se samo uvoz podataka.</p>
       <p className="muted small">{t.disclaimer}</p>
       <p className="small">
-        Izvorni kod: <a href="https://github.com/ArminCoder/cijenko">github.com/ArminCoder/cijenko</a>
+        Izvorni kod: <a href="https://github.com/ArminCoder/Cijenko">github.com/ArminCoder/Cijenko</a>
       </p>
     </article>
   )

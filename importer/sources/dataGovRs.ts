@@ -23,7 +23,7 @@ async function fetchWithRetry(url: string, tries = 3, timeoutMs = 120_000): Prom
     try {
       const res = await fetch(url, {
         signal: AbortSignal.timeout(timeoutMs),
-        headers: { 'user-agent': 'cijenko-importer (+https://github.com/ArminCoder/cijenko)' },
+        headers: { 'user-agent': 'cijenko-importer (+https://github.com/ArminCoder/Cijenko)' },
       })
       if (res.ok) return res
       lastError = new Error(`${res.status} ${res.statusText}`)
