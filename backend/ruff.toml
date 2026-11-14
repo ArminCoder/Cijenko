@@ -1,0 +1,7 @@
+line-length = 150
+target-version = "py312"
+extend-exclude = ["catalog/migrations"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+ignore = ["E501"]

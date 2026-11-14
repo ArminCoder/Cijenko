@@ -1,0 +1,15 @@
+# /etc/systemd/system/cijenko-api.service
+[Unit]
+Description=Cijenko API (Django, gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=cijenko
+Group=cijenko
+WorkingDirectory=/srv/cijenko/backend
+EnvironmentFile=/etc/cijenko/backend.env
+ExecStart=/srv/cijenko/backend/.venv/bin/gunicorn cijenko.wsgi:application --bind 127.0.0.1:8100 --workers 3 --timeout 60
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -24,48 +24,49 @@ not changing the app.
 - **Barcode scanner** in the browser where supported (Chrome on Android), manual entry elsewhere.
 - Installable as a PWA, works in light and dark mode.
 
-## How it works
+## Repository
 
 ```
-data.gov.rs API ──► importer (Node, TypeScript) ──► static JSON ──► React app (GitHub Pages)
-   34 chains          parse · normalise · match        meta / index / deals / shards
-                      by barcode · build deals
-         ▲                                                        │
-         └──────────── GitHub Actions, every day at 05:17 ◄────────┘
+backend/            Django + DRF + PostgreSQL: daily price import, history, API, admin
+packages/core/      shared TypeScript for web and apps: types, basket, search, formatting,
+                    design tokens, UI text, free and premium limits
+apps/web-legacy/    first web app (Vite, static JSON on GitHub Pages), the live demo today
+fixtures/           real sample price lists used by the tests on both sides
 ```
 
-- **No server, no database.** A scheduled GitHub Action downloads every chain's newest price
-  list, builds the catalog and deploys it. Hosting is free and traffic spikes are just static file requests.
-- **Importer** (`importer/`): resolves each chain's newest CSV through the portal API, so file
-  URL changes do not break it. The parser finds columns by name (Latin or Cyrillic headers,
-  different dashes and column orders), handles UTF-8 and Windows-1250, both decimal styles,
-  several date formats, store formats inside one chain, and broken barcodes. One chain failing
-  never stops the import.
-- **Data contract** (`shared/catalog.ts`): typed JSON shared by importer and app. The product
-  details are sharded by barcode, so a product page loads one small file.
-- **App** (`src/`): React 19, React Router, TypeScript, Vite. No UI or chart library; the price
-  chart is hand-drawn SVG. All UI text lives in `src/i18n.ts`.
+Coming next: `apps/web` (Next.js) and `apps/mobile` (Expo) on top of the backend API.
+
+- **Importer** (`backend/catalog/importer/`): asks the open data portal API for each chain's
+  newest CSV, finds columns by name (Latin or Cyrillic headers, any column order), handles
+  UTF-8 and Windows-1250, both decimal styles, store formats inside one chain and broken
+  barcodes. One chain failing never stops the import; most chains failing keeps yesterday's data.
+- **Price history** is stored only when a price changes, plus the chains' monthly snapshots.
+- **API** (`/api/v1/`): config, meta, search, product, deals, basket plan. See `backend/README.md`.
+- **Shared core** keeps web and apps on the same rules: the basket planner, search, price
+  formatting and the free/premium limits exist once.
 
 ## Run it
 
 ```bash
+# backend
+cd backend && python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+python manage.py migrate && python manage.py import_prices --fixtures
+python manage.py runserver
+
+# frontend (from the repo root)
 npm install
-npm run import:fixtures   # offline sample: 12 real products from 3 chains
-npm run dev
-```
-
-`npm run import` downloads the full live data (about 200 MB, a few minutes).
-`npm run import -- --discover` lists price datasets on the portal that are not configured yet.
-
-```bash
-npm test          # parser, matching, deals, basket and search
-npm run lint
-npm run build
+npm run import:fixtures && npm run build -w @cijenko/web-legacy
+npm test
 ```
 
 ## Roadmap
 
 - [x] Web app with daily data refresh
+- [x] Shared core package for web and apps
+- [x] Django backend: import with price history, public API, admin
+- [ ] Next.js web app on the new API
+- [ ] Accounts, shopping lists and price alerts
 - [ ] Android and iOS apps (Expo / React Native) reading the same JSON
 - [ ] Price drop alerts for saved products
 - [ ] Store locations and opening hours
