@@ -1,0 +1,14 @@
+{
+  "name": "@cijenko/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared logic for Cijenko web and apps: types, basket, search, formatting, design tokens, UI text, plan limits",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}

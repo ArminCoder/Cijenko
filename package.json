@@ -1,37 +1,26 @@
 {
   "name": "cijenko",
-  "private": true,
   "version": "0.1.0",
-  "type": "module",
+  "private": true,
+  "description": "Grocery price comparison from official open price data",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "lint": "oxlint",
-    "test": "vitest run",
-    "typecheck": "tsc -b",
-    "import": "tsx importer/run.ts",
-    "import:fixtures": "tsx importer/run.ts --fixtures",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "tsc -p packages/core && npm run typecheck -w @cijenko/web-legacy --if-present",
+    "lint": "oxlint packages apps",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.5"
+    "format:check": "prettier --check .",
+    "build": "npm run build -w @cijenko/web-legacy",
+    "import": "npm run import -w @cijenko/web-legacy",
+    "import:fixtures": "npm run import:fixtures -w @cijenko/web-legacy"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "csv-parse": "^7.0.3",
-    "oxlint": "^1.90.0",
     "prettier": "^3.10.1",
-    "tsx": "^4.23.15",
+    "oxlint": "^1.90.0",
     "typescript": "~7.0.2",
-    "vite": "^8.3.6",
     "vitest": "^5.1.0"
-  },
-  "description": "Grocery price comparison from official open price data"
+  }
 }

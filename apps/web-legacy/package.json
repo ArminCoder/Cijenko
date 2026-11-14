@@ -1,0 +1,31 @@
+{
+  "name": "@cijenko/web-legacy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "First Cijenko web app (Vite, static JSON on GitHub Pages). Replaced by apps/web in milestone 3.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "import": "tsx importer/run.ts",
+    "import:fixtures": "tsx importer/run.ts --fixtures",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "@cijenko/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "csv-parse": "^7.0.3",
+    "tsx": "^4.23.15",
+    "vite": "^8.3.6"
+  }
+}

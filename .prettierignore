@@ -1,4 +1,6 @@
-dist
-public/data
+**/dist
+**/public/data
 node_modules
 package-lock.json
+.venv
+**/__pycache__

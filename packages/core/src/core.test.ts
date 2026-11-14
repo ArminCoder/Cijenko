@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest'
+import type { IndexRow } from './catalog.ts'
+import { planBasket } from './basket.ts'
+import { fold, search } from './search.ts'
+import { longDate, moneyFormatter, pct, shortDate } from './format.ts'
+import { canAdd, premiumPrice } from './limits.ts'
+
+describe('planBasket', () => {
+  const items = [
+    {
+      bc: 'milk',
+      name: 'Mleko',
+      qty: 2,
+      prices: [
+        { c: 'a', r: 120, e: 120 },
+        { c: 'b', r: 110, e: 110 },
+      ],
+    },
+    {
+      bc: 'flour',
+      name: 'Brašno',
+      qty: 1,
+      prices: [
+        { c: 'a', r: 80, e: 80 },
+        { c: 'b', r: 95, e: 95 },
+        { c: 'c', r: 70, e: 70 },
+      ],
+    },
+  ]
+
+  it('finds the cheapest single store that has everything', () => {
+    const plan = planBasket(items)
+    expect(plan.bestSingle).toEqual({ chain: 'b', total: 315, missing: [] })
+    expect(plan.perChain.map((c) => c.chain)).toEqual(['b', 'a', 'c'])
+    expect(plan.perChain.find((c) => c.chain === 'c')!.missing).toEqual(['milk'])
+  })
+
+  it('splits the basket by cheapest store per item', () => {
+    const plan = planBasket(items)
+    expect(plan.split.total).toBe(290)
+    expect(plan.split.stops.map((s) => s.chain).sort()).toEqual(['b', 'c'])
+  })
+
+  it('handles an empty basket', () => {
+    expect(planBasket([])).toMatchObject({ bestSingle: null, perChain: [], split: { total: 0, stops: [] } })
+  })
+})
+
+describe('search', () => {
+  const index: IndexRow[] = [
+    ['8600043039788', 'Keks Plazma 400g', 'PLAZMA', '11', 349.99, 359, 3, 1],
+    ['7622202257827', 'Čokolada Milka Alpine Milk 250g', 'MILKA', '11', 449.99, 599.99, 3, 1],
+    ['8601500115908', 'Mleko dugotrajno Moja Kravica 1.5%', 'MOJA KRAVICA', '1', 118, 166.3, 3, 0],
+  ]
+
+  it('ignores diacritics and case', () => {
+    expect(fold('Čokolada ĐAK')).toBe('cokolada djak')
+    expect(search(index, 'cokolada').map((r) => r[0])).toEqual(['7622202257827'])
+  })
+
+  it('needs every word to match', () => {
+    expect(search(index, 'plazma 400')).toHaveLength(1)
+    expect(search(index, 'plazma 500')).toHaveLength(0)
+  })
+
+  it('finds by barcode and filters by category and sale', () => {
+    expect(search(index, '8601500')).toHaveLength(1)
+    expect(search(index, '', { category: '11' })).toHaveLength(2)
+    expect(search(index, '', { onSale: true })).toHaveLength(2)
+  })
+})
+
+describe('format', () => {
+  it('formats money in the local style', () => {
+    const km = moneyFormatter('bs-BA', 'BAM')
+    expect(km(3.99)).toMatch(/3,99/)
+  })
+  it('formats dates the local way', () => {
+    expect(shortDate('2026-11-25')).toBe('25.11.')
+    expect(longDate('2026-11-25T05:17:00Z')).toBe('25.11.2026.')
+    expect(pct(200, 150)).toBe(25)
+  })
+})
+
+describe('limits', () => {
+  it('stops free users at the free limit and never premium users', () => {
+    expect(canAdd('free', 'alerts', 2)).toBe(true)
+    expect(canAdd('free', 'alerts', 3)).toBe(false)
+    expect(canAdd('premium', 'alerts', 500)).toBe(true)
+    expect(premiumPrice.monthly).toBe(3.99)
+  })
+})
