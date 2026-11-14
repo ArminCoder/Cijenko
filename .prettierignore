@@ -4,3 +4,7 @@ node_modules
 package-lock.json
 .venv
 **/__pycache__
+.next
+test-results
+playwright-report
+next-env.d.ts

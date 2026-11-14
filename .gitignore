@@ -11,3 +11,10 @@ __pycache__
 *.pyc
 backend/db.sqlite3
 backend/staticfiles
+
+# next.js
+.next
+next-env.d.ts
+.env.local
+test-results
+playwright-report

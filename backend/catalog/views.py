@@ -96,13 +96,21 @@ def product(request, country: str, barcode: str):
     newest = max((cp.price_date for cp in prices), default=None)
     snaps = PriceSnapshot.objects.filter(product=p).select_related("chain").order_by("date")
     truncated = False
+    history = defaultdict(list)
     if days and newest:
         since = newest - timedelta(days=days)
-        truncated = snaps.filter(date__lt=since).exists()
+        older = snaps.filter(date__lt=since)
+        truncated = older.exists()
+        # each chain's last price before the window still held on its first day
+        for s in older.order_by("chain_id", "-date").distinct("chain_id") if _supports_distinct_on() else _last_per_chain(older):
+            history[s.chain.slug].append([since, s.regular])
         snaps = snaps.filter(date__gte=since)
-    history = defaultdict(list)
     for s in snaps:
-        history[s.chain.slug].append([s.date, s.regular])
+        points = history[s.chain.slug]
+        if points and points[-1][0] == s.date:
+            points[-1] = [s.date, s.regular]
+        else:
+            points.append([s.date, s.regular])
 
     return Response(
         {
@@ -130,6 +138,19 @@ def product(request, country: str, barcode: str):
     )
 
 
+def _supports_distinct_on() -> bool:
+    from django.db import connection
+
+    return connection.features.can_distinct_on_fields
+
+
+def _last_per_chain(qs):
+    seen = {}
+    for s in qs.order_by("date"):
+        seen[s.chain_id] = s
+    return seen.values()
+
+
 @api_view(["GET"])
 def deals(request, country: str):
     run = _last_run(_country(country))
@@ -152,3 +173,14 @@ def basket_plan(request, country: str):
     plan = plan_basket(items)
     plan["unknown"] = [b for b in wanted if b not in prices]
     return Response(plan)
+
+
+@api_view(["GET"])
+def sitemap(request, country: str):
+    """Every product sold by 2+ chains, for the web's sitemap.xml (well under the 50,000 URL limit today)."""
+    rows = (
+        Product.objects.filter(country=_country(country), chain_count__gte=2)
+        .order_by("-chain_count", "barcode")
+        .values("barcode", "name", "updated_at")[:50000]
+    )
+    return Response(list(rows))

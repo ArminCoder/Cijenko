@@ -1,0 +1,21 @@
+import 'server-only'
+import { createApi, moneyFormatter, type ApiMeta } from '@cijenko/core'
+import { cache } from 'react'
+
+// Server side: Next.js caches API answers for 5 minutes; the backend imports once a day.
+export const api = createApi({
+  baseUrl: process.env.API_URL ?? 'http://localhost:8000/api/v1',
+  init: { next: { revalidate: 300 } },
+})
+
+/** Which country to show comes from the backend, so switching to BiH needs no web redeploy. */
+export const getCountry = cache(async () => (await api.config()).country)
+
+export const getMeta = cache(async (): Promise<ApiMeta> => api.meta(await getCountry()))
+
+export async function getFormat() {
+  const meta = await getMeta()
+  return { price: moneyFormatter(meta.locale, meta.currency), meta }
+}
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')

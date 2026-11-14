@@ -52,6 +52,8 @@ def test_product_has_prices_cheapest_first_and_free_history(client, imported):
     # free plan shows the last 30 days; the 1 Sep snapshot is held back
     assert p["history_truncated"] is True
     assert all(d >= "2026-10-14" for points in p["history"].values() for d, _ in points)
+    # the price from before the window is carried to its first day, so lines start at the left edge
+    assert p["history"]["ric"] == [["2026-10-14", 109.99], ["2026-11-12", 119.99]]
 
 
 def test_unknown_product_is_404(client, imported):
@@ -79,3 +81,9 @@ def test_basket_plan(client, imported):
 
 def test_basket_plan_rejects_bad_input(client, imported):
     assert client.post("/api/v1/rs/basket/plan", {"items": []}, content_type="application/json").status_code == 400
+
+
+def test_sitemap_lists_compared_products(client, imported):
+    rows = client.get("/api/v1/rs/sitemap").json()
+    assert len(rows) == 12
+    assert set(rows[0]) == {"barcode", "name", "updated_at"}

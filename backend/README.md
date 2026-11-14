@@ -45,7 +45,7 @@ python manage.py import_prices --country rs --discover   # price lists on the po
 ## Tests
 
 ```bash
-python -m pytest        # 29 tests: parser, import, history, API
+python -m pytest        # 30 tests: parser, import, history, API
 ruff check . && ruff format --check .
 ```
 

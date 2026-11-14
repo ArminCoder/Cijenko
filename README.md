@@ -30,11 +30,12 @@ not changing the app.
 backend/            Django + DRF + PostgreSQL: daily price import, history, API, admin
 packages/core/      shared TypeScript for web and apps: types, basket, search, formatting,
                     design tokens, UI text, free and premium limits
-apps/web-legacy/    first web app (Vite, static JSON on GitHub Pages), the live demo today
+apps/web/           website (Next.js) on the API: search, product pages for Google, basket
+apps/web-legacy/    first web app (Vite, static JSON on GitHub Pages), the live demo until apps/web is deployed
 fixtures/           real sample price lists used by the tests on both sides
 ```
 
-Coming next: `apps/web` (Next.js) and `apps/mobile` (Expo) on top of the backend API.
+Coming next: `apps/mobile` (Expo) on the same API and shared core.
 
 - **Importer** (`backend/catalog/importer/`): asks the open data portal API for each chain's
   newest CSV, finds columns by name (Latin or Cyrillic headers, any column order), handles
@@ -54,10 +55,14 @@ pip install -r requirements-dev.txt
 python manage.py migrate && python manage.py import_prices --fixtures
 python manage.py runserver
 
-# frontend (from the repo root)
+# website (from the repo root, with the backend running on :8000)
 npm install
-npm run import:fixtures && npm run build -w @cijenko/web-legacy
-npm test
+cp apps/web/.env.example apps/web/.env.local
+npm run dev:web             # http://localhost:3000
+
+# tests
+npm test                    # shared core and legacy importer
+npm run e2e                 # browser tests: starts the API on sample data, builds and tests the site
 ```
 
 ## Roadmap
@@ -65,7 +70,7 @@ npm test
 - [x] Web app with daily data refresh
 - [x] Shared core package for web and apps
 - [x] Django backend: import with price history, public API, admin
-- [ ] Next.js web app on the new API
+- [x] Next.js web app on the new API, with browser tests on desktop and phone
 - [ ] Accounts, shopping lists and price alerts
 - [ ] Android and iOS apps (Expo / React Native) reading the same JSON
 - [ ] Price drop alerts for saved products

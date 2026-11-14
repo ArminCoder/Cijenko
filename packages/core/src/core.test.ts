@@ -4,6 +4,7 @@ import { planBasket } from './basket.ts'
 import { fold, search } from './search.ts'
 import { longDate, moneyFormatter, pct, shortDate } from './format.ts'
 import { canAdd, premiumPrice } from './limits.ts'
+import { ApiError, barcodeFromSlug, createApi, productSlug } from './api.ts'
 
 describe('planBasket', () => {
   const items = [
@@ -88,5 +89,28 @@ describe('limits', () => {
     expect(canAdd('free', 'alerts', 3)).toBe(false)
     expect(canAdd('premium', 'alerts', 500)).toBe(true)
     expect(premiumPrice.monthly).toBe(3.99)
+  })
+})
+
+describe('api helpers', () => {
+  it('builds readable product URLs and reads the barcode back', () => {
+    expect(productSlug('8600043039788', 'Keks Plazma 400g')).toBe('8600043039788-keks-plazma-400g')
+    expect(productSlug('7622202257827', 'Čokolada Milka Alpine Milk 250g')).toBe('7622202257827-cokolada-milka-alpine-milk-250g')
+    expect(productSlug('12345678', '!!!')).toBe('12345678')
+    expect(barcodeFromSlug('8600043039788-keks-plazma-400g')).toBe('8600043039788')
+    expect(barcodeFromSlug('8600043039788')).toBe('8600043039788')
+    expect(barcodeFromSlug('keks')).toBeNull()
+  })
+
+  it('builds search URLs and reports API errors', async () => {
+    const calls: string[] = []
+    const fake = (async (url: string) => {
+      calls.push(url)
+      return new Response(url.includes('missing') ? 'no' : '{"count":0,"results":[]}', { status: url.includes('missing') ? 404 : 200 })
+    }) as typeof fetch
+    const api = createApi({ baseUrl: 'http://x/api/v1/', fetch: fake })
+    await api.search('rs', { q: 'plazma 400', cat: '11', sale: true, page: 2 })
+    expect(calls[0]).toBe('http://x/api/v1/rs/search?q=plazma+400&cat=11&sale=1&page=2')
+    await expect(api.product('rs', 'missing')).rejects.toBeInstanceOf(ApiError)
   })
 })

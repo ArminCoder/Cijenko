@@ -1,0 +1,18 @@
+# /etc/systemd/system/cijenko-web.service
+# Build on the server: npm ci && API_URL=... NEXT_PUBLIC_API_URL=... NEXT_PUBLIC_SITE_URL=... npm run build -w @cijenko/web
+# then copy apps/web/.next/static and apps/web/public into apps/web/.next/standalone/apps/web/ (Next.js standalone output).
+[Unit]
+Description=Cijenko website (Next.js)
+After=network.target cijenko-api.service
+
+[Service]
+User=cijenko
+Group=cijenko
+WorkingDirectory=/srv/cijenko/apps/web/.next/standalone
+EnvironmentFile=/etc/cijenko/web.env
+Environment=PORT=3100 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node apps/web/server.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

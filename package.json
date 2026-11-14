@@ -9,13 +9,15 @@
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "typecheck": "tsc -p packages/core && npm run typecheck -w @cijenko/web-legacy --if-present",
+    "typecheck": "tsc -p packages/core && npm run typecheck -w @cijenko/web-legacy && npm run typecheck -w @cijenko/web",
     "lint": "oxlint packages apps",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "npm run build -w @cijenko/web-legacy",
     "import": "npm run import -w @cijenko/web-legacy",
-    "import:fixtures": "npm run import:fixtures -w @cijenko/web-legacy"
+    "import:fixtures": "npm run import:fixtures -w @cijenko/web-legacy",
+    "dev:web": "npm run dev -w @cijenko/web",
+    "e2e": "npm run e2e -w @cijenko/web"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
