@@ -1,6 +1,7 @@
 """Cijenko backend settings. Everything that differs between laptop and server comes from environment variables."""
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
@@ -14,7 +15,7 @@ def env_bool(name: str, default: bool = False) -> bool:
 
 
 DEBUG = env_bool("DJANGO_DEBUG", True)
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-not-secret" if DEBUG else "")
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-not-secret-key-for-local-work-only" if DEBUG else "")
 if not SECRET_KEY:
     raise RuntimeError("Set DJANGO_SECRET_KEY in production")
 
@@ -30,8 +31,14 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",
     "rest_framework",
+    "rest_framework_simplejwt.token_blacklist",
     "catalog",
+    "accounts",
+    "lists",
+    "alerts",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -90,15 +97,51 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "EXCEPTION_HANDLER": "accounts.limits.exception_handler",
+    # behind nginx (and the website's server), so throttles see the visitor's address
+    "NUM_PROXIES": int(os.environ["API_NUM_PROXIES"]) if os.environ.get("API_NUM_PROXIES") else None,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"] + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 40,
     # prices go out as JSON numbers, which web and apps use directly
     "COERCE_DECIMAL_TO_STRING": False,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": os.environ.get("API_ANON_RATE", "120/min")},
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": os.environ.get("API_ANON_RATE", "120/min"),
+        # sign-in code requests per IP
+        "login": os.environ.get("API_LOGIN_RATE", "20/hour"),
+    },
 }
+
+# Web and apps get a short-lived access token and a 30-day refresh token.
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
+    # not rotated: a page that loads several things at once may refresh in parallel.
+    # Signing out blacklists the refresh token.
+    "ROTATE_REFRESH_TOKENS": False,
+    "UPDATE_LAST_LOGIN": True,
+}
+
+# Email: printed to the console on a laptop, SMTP on the server.
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend"
+)
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+EMAIL_FILE_PATH = os.environ.get("EMAIL_FILE_PATH", "/tmp/cijenko-mail")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Cijenko <no-reply@cijenko.example>")
+
+# Google sign-in: OAuth client ids allowed to issue ID tokens (web, Android, iOS), comma separated.
+GOOGLE_CLIENT_IDS = [c for c in os.environ.get("GOOGLE_CLIENT_IDS", "").split(",") if c]
 
 CORS_ALLOWED_ORIGINS = [o for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if o]
 
@@ -108,5 +151,7 @@ CORS_ALLOWED_ORIGINS = [o for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http:
 CIJENKO_DEFAULT_COUNTRY = os.environ.get("CIJENKO_DEFAULT_COUNTRY", "rs")
 # Free plan: days of price history (premium sees all of it). Same number as packages/core/src/limits.ts.
 CIJENKO_FREE_HISTORY_DAYS = int(os.environ.get("CIJENKO_FREE_HISTORY_DAYS", "30"))
+# Public address of the website, for links in emails.
+CIJENKO_SITE_URL = os.environ.get("CIJENKO_SITE_URL", "http://localhost:3000").rstrip("/")
 # Sample price files for tests and offline work.
 CIJENKO_FIXTURES_DIR = REPO_DIR / "fixtures"

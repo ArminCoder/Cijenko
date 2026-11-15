@@ -102,7 +102,10 @@ export interface ApiBasketPlan {
   per_chain: { chain: string; total: number; missing: string[] }[]
   best_single: { chain: string; total: number; missing: string[] } | null
   split: { total: number; stops: { chain: string; total: number; items: { barcode: string; price: number; qty: number }[] }[] }
+  /** barcodes the API does not know */
   unknown: string[]
+  /** known products that none of the chosen stores sell */
+  unavailable: string[]
 }
 
 export interface ApiSitemapRow {
@@ -164,12 +167,13 @@ export function createApi({ baseUrl, init, fetch: f = fetch }: ApiOptions) {
       const s = qs.toString()
       return get<ApiPage<ApiSearchRow>>(`${country}/search${s ? `?${s}` : ''}`, extra)
     },
-    async basketPlan(country: string, items: { barcode: string; qty: number }[]): Promise<ApiBasketPlan> {
+    /** chains: only plan within these stores (the user's favourites) */
+    async basketPlan(country: string, items: { barcode: string; qty: number }[], chains?: string[]): Promise<ApiBasketPlan> {
       const res = await f(`${base}/${country}/basket/plan`, {
         ...init,
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json', ...init?.headers },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify(chains?.length ? { items, chains } : { items }),
       })
       if (!res.ok) throw new ApiError(res.status, 'basket/plan')
       return (await res.json()) as ApiBasketPlan

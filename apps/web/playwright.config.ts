@@ -4,6 +4,9 @@ import { defineConfig, devices } from '@playwright/test'
 const API = 'http://127.0.0.1:8001/api/v1'
 const PY = process.env.PYTHON ?? '.venv/bin/python'
 const DB = 'sqlite:////tmp/cijenko-e2e.sqlite3'
+// sign-in codes are written to files here; the tests read them like an inbox
+export const MAILDIR = '/tmp/cijenko-e2e-mail'
+const MAIL = `EMAIL_BACKEND=django.core.mail.backends.filebased.EmailBackend EMAIL_FILE_PATH=${MAILDIR} API_LOGIN_RATE=1000/hour`
 
 export default defineConfig({
   testDir: './e2e',
@@ -18,7 +21,7 @@ export default defineConfig({
   webServer: [
     {
       cwd: '../../backend',
-      command: `rm -f /tmp/cijenko-e2e.sqlite3 && DATABASE_URL=${DB} ${PY} manage.py migrate -v0 && DATABASE_URL=${DB} ${PY} manage.py import_prices --fixtures --today 2026-11-13 && DATABASE_URL=${DB} DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost CORS_ALLOWED_ORIGINS=http://127.0.0.1:3100 ${PY} manage.py runserver 127.0.0.1:8001 --noreload`,
+      command: `rm -rf /tmp/cijenko-e2e.sqlite3 ${MAILDIR} && DATABASE_URL=${DB} ${PY} manage.py migrate -v0 && DATABASE_URL=${DB} ${PY} manage.py import_prices --fixtures --today 2026-11-13 && DATABASE_URL=${DB} ${MAIL} DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost CORS_ALLOWED_ORIGINS=http://127.0.0.1:3100 ${PY} manage.py runserver 127.0.0.1:8001 --noreload`,
       url: `${API}/config`,
       timeout: 120_000,
       reuseExistingServer: false,

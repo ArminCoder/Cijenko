@@ -2,5 +2,7 @@
 CRON_TZ=Europe/Sarajevo
 # daily price import, after retailers publish
 17 5 * * * cd /srv/cijenko/backend && set -a && . /etc/cijenko/backend.env && .venv/bin/python manage.py import_prices --country rs >> /var/log/cijenko/import.log 2>&1
+# price-drop emails, after the import
+45 5 * * * cd /srv/cijenko/backend && set -a && . /etc/cijenko/backend.env && .venv/bin/python manage.py send_price_alerts >> /var/log/cijenko/alerts.log 2>&1
 # nightly database backup, 14 days kept
 0 3 * * * pg_dump cijenko | gzip > /var/backups/cijenko/cijenko-$(date +\%F).sql.gz && find /var/backups/cijenko -name '*.sql.gz' -mtime +14 -delete

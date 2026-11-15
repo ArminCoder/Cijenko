@@ -54,5 +54,6 @@ export function useBasket() {
       write(read().some((x) => x.bc === item.bc) ? read().map((x) => (x.bc === item.bc ? { ...x, qty: x.qty + 1 } : x)) : [...read(), { ...item, qty: 1 }]),
     setQty: (bc: string, qty: number) => write(qty <= 0 ? read().filter((x) => x.bc !== bc) : read().map((x) => (x.bc === bc ? { ...x, qty } : x))),
     clear: () => write([]),
+    replace: (next: StoredItem[]) => write(next),
   }
 }

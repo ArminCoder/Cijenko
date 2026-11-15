@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
 import AddToBasket from '@/components/AddToBasket'
-import Icon from '@/components/Icon'
+import AlertButton from '@/components/AlertButton'
 import PriceHistory from '@/components/PriceHistory'
 import { api, getCountry, getFormat, siteUrl } from '@/lib/api'
 
@@ -135,10 +135,7 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="actions">
             <AddToBasket barcode={p.barcode} name={p.name} />
-            <Link href="/premium" className="btn btn-outline" aria-label={t.alertMe}>
-              <Icon name="bell" size={20} />
-              <span className="hide-sm">{t.alertMe}</span>
-            </Link>
+            <AlertButton barcode={p.barcode} path={`/proizvod/${canonical}`} />
           </div>
         </div>
 

@@ -32,7 +32,15 @@ const paths = {
       <path d="M10 20a2 2 0 0 0 4 0" />
     </>
   ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5" />
+    </>
+  ),
+  trash: <path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" />,
   back: <path d="M14 5l-7 7 7 7" />,
+  forward: <path d="M10 5l7 7-7 7" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   lock: (
     <>

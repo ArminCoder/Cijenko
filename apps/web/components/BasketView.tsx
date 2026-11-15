@@ -1,10 +1,12 @@
 'use client'
 
-import { createApi, moneyFormatter, productSlug, t, type ApiBasketPlan } from '@cijenko/core'
+import { AccountError, createApi, moneyFormatter, productSlug, t, type ApiBasketPlan, type ApiLimitReached } from '@cijenko/core'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
+import { account, useUser } from '@/lib/account'
 import { useBasket } from '@/lib/basket'
 import Icon from './Icon'
+import LimitNotice from './LimitNotice'
 
 const api = createApi({ baseUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000/api/v1' })
 
@@ -20,9 +22,15 @@ export default function BasketView({
   chains: Record<string, string>
 }) {
   const { items, setQty, clear } = useBasket()
+  const user = useUser()
+  const mine = useMemo(() => user?.favourite_chains.filter((c) => c.country === country).map((c) => c.slug) ?? [], [user, country])
+  const [onlyMine, setOnlyMine] = useState(false)
+  const [saved, setSaved] = useState<{ id: number } | null>(null)
+  const [limit, setLimit] = useState<ApiLimitReached | null>(null)
+  const chainFilter = onlyMine && mine.length ? mine : undefined
   const price = useMemo(() => moneyFormatter(locale, currency), [locale, currency])
   const [plan, setPlan] = useState<{ key: string; plan: ApiBasketPlan | null; error?: boolean } | null>(null)
-  const key = items.map((i) => `${i.bc}x${i.qty}`).join(',')
+  const key = items.map((i) => `${i.bc}x${i.qty}`).join(',') + (chainFilter ? `|${chainFilter.join(',')}` : '')
 
   useEffect(() => {
     if (!key) return
@@ -30,10 +38,14 @@ export default function BasketView({
     api
       .basketPlan(
         country,
-        key.split(',').map((p) => {
-          const [barcode, qty] = p.split('x')
-          return { barcode, qty: Number(qty) }
-        }),
+        key
+          .split('|')[0]
+          .split(',')
+          .map((p) => {
+            const [barcode, qty] = p.split('x')
+            return { barcode, qty: Number(qty) }
+          }),
+        key.includes('|') ? key.split('|')[1].split(',') : undefined,
       )
       .then((p) => alive && setPlan({ key, plan: p }))
       .catch(() => alive && setPlan({ key, plan: null, error: true }))
@@ -62,9 +74,36 @@ export default function BasketView({
   const others = current?.plan?.per_chain.filter((c) => c.chain !== best?.chain && !c.missing.length).slice(0, 4) ?? []
   const split = current?.plan?.split
 
+  async function saveList() {
+    setLimit(null)
+    try {
+      const list = await account.createList(
+        t.defaultListName,
+        items.map((i) => ({ barcode: i.bc, qty: i.qty })),
+        country,
+      )
+      setSaved({ id: list.id })
+    } catch (e) {
+      if (e instanceof AccountError && e.limitReached) setLimit(e.limitReached)
+    }
+  }
+
   return (
     <div className="stack">
       {current?.error && <p className="notice notice-error">{t.loadError}</p>}
+
+      {mine.length > 0 && (
+        <label className="switch">
+          <input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} />
+          {t.onlyMyStores} (
+          {user!.favourite_chains
+            .filter((c) => c.country === country)
+            .map((c) => c.name)
+            .join(', ')}
+          )
+        </label>
+      )}
+      {current?.plan?.unavailable.length ? <p className="notice">{t.notInMyStores.replace('{n}', String(current.plan.unavailable.length))}</p> : null}
 
       {best && (
         <section className="hero-card" aria-live="polite">
@@ -136,6 +175,24 @@ export default function BasketView({
         ))}
       </ul>
       {current?.plan?.unknown.length ? <p className="muted small">{t.unknownInBasket}</p> : null}
+
+      {user ? (
+        saved ? (
+          <p className="notice" role="status">
+            {t.listSaved} <Link href={`/liste/${saved.id}`}>{t.openList}</Link>
+          </p>
+        ) : (
+          <button type="button" className="btn btn-outline" onClick={saveList}>
+            {t.saveAsList}
+          </button>
+        )
+      ) : user === null ? (
+        <p className="muted small">
+          <Link href="/prijava?dalje=/korpa">{t.signIn}</Link> {t.signInToSave}
+        </p>
+      ) : null}
+      {limit && <LimitNotice limit={limit} />}
+
       <button type="button" className="btn-link" onClick={clear}>
         {t.clear}
       </button>

@@ -165,13 +165,17 @@ def basket_plan(request, country: str):
     data.is_valid(raise_exception=True)
     wanted = {i["barcode"]: i["qty"] for i in data.validated_data["items"]}
     prices = defaultdict(dict)
-    for barcode, slug, eff in CurrentPrice.objects.filter(product__country=c, product__barcode__in=list(wanted)).values_list(
-        "product__barcode", "chain__slug", "effective"
-    ):
+    qs = CurrentPrice.objects.filter(product__country=c, product__barcode__in=list(wanted))
+    if chains := data.validated_data.get("chains"):
+        qs = qs.filter(chain__slug__in=chains)
+    for barcode, slug, eff in qs.values_list("product__barcode", "chain__slug", "effective"):
         prices[barcode][slug] = eff
     items = [{"barcode": b, "qty": q, "prices": prices.get(b, {})} for b, q in wanted.items()]
     plan = plan_basket(items)
-    plan["unknown"] = [b for b in wanted if b not in prices]
+    known = set(Product.objects.filter(country=c, barcode__in=list(wanted)).values_list("barcode", flat=True))
+    plan["unknown"] = [b for b in wanted if b not in known]
+    # known products that none of the chosen stores sell
+    plan["unavailable"] = [b for b in wanted if b in known and b not in prices]
     return Response(plan)
 
 

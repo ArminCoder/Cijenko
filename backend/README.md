@@ -42,10 +42,27 @@ python manage.py import_prices --country rs --discover   # price lists on the po
 | `GET {country}/deals`                                    | Biggest gaps between chains, biggest sales                                 |
 | `POST {country}/basket/plan`                             | `{"items":[{"barcode","qty"}]}` → cheapest single store and cheapest split |
 
+## Accounts, lists and alerts
+
+| Endpoint                                                       | Purpose                                                                     |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `POST auth/email/start`                                        | Email a 6-digit sign-in code (hashed, 10 minutes, 5 tries, 5 codes an hour) |
+| `POST auth/email/verify`                                       | Code → access token (15 min) and refresh token (30 days)                    |
+| `POST auth/google`                                             | Google ID token → tokens (needs `GOOGLE_CLIENT_IDS`)                        |
+| `POST auth/refresh`, `POST auth/logout`                        | New access token; sign out blacklists the refresh token                     |
+| `GET/DELETE me`, `PUT me/favourites`                           | Account, plan, favourite stores; deleting removes everything                |
+| `me/lists`, `me/lists/{id}`, `me/lists/{id}/items[/{barcode}]` | Shopping lists                                                              |
+| `me/alerts`, `me/alerts/{id}`                                  | Price alerts ("any drop" or a target price)                                 |
+
+Free plan limits (premium removes them): 1 list, 3 alerts, 2 favourite stores. Hitting one
+returns `403 {"code": "limit_reached", "limit": "...", "max": N}`; the web and apps turn it
+into the premium offer. `manage.py send_price_alerts` runs after the import and sends one
+email per user listing every watched product that got cheaper, once per new low.
+
 ## Tests
 
 ```bash
-python -m pytest        # 30 tests: parser, import, history, API
+python -m pytest        # 54 tests: parser, import, history, API, sign-in, lists, alerts, emails
 ruff check . && ruff format --check .
 ```
 

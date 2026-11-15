@@ -18,3 +18,5 @@ class BasketItemSerializer(serializers.Serializer):
 
 class BasketSerializer(serializers.Serializer):
     items = BasketItemSerializer(many=True, allow_empty=False, max_length=100)
+    # only these stores (the user's favourites); all stores when left out
+    chains = serializers.ListField(child=serializers.SlugField(), required=False, max_length=100)

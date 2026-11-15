@@ -5,6 +5,7 @@ import { fold, search } from './search.ts'
 import { longDate, moneyFormatter, pct, shortDate } from './format.ts'
 import { canAdd, premiumPrice } from './limits.ts'
 import { ApiError, barcodeFromSlug, createApi, productSlug } from './api.ts'
+import { AccountError, createAccountApi } from './account.ts'
 
 describe('planBasket', () => {
   const items = [
@@ -112,5 +113,25 @@ describe('api helpers', () => {
     await api.search('rs', { q: 'plazma 400', cat: '11', sale: true, page: 2 })
     expect(calls[0]).toBe('http://x/api/v1/rs/search?q=plazma+400&cat=11&sale=1&page=2')
     await expect(api.product('rs', 'missing')).rejects.toBeInstanceOf(ApiError)
+  })
+})
+
+describe('account api', () => {
+  it('sends the bearer token when the app has one and reports plan limits', async () => {
+    const seen: RequestInit[] = []
+    const fake = (async (_url: string, init: RequestInit) => {
+      seen.push(init)
+      return new Response(JSON.stringify({ code: 'limit_reached', limit: 'alerts', max: 3, detail: 'x' }), { status: 403 })
+    }) as typeof fetch
+    const api = createAccountApi({ baseUrl: 'http://x/api/v1', getToken: () => 'tok', fetch: fake })
+    const err = await api.setAlert('8600043039788').catch((e) => e)
+    expect(err).toBeInstanceOf(AccountError)
+    expect(err.limitReached).toEqual({ code: 'limit_reached', limit: 'alerts', max: 3, detail: 'x' })
+    expect((seen[0].headers as Record<string, string>).authorization).toBe('Bearer tok')
+  })
+
+  it('handles empty answers', async () => {
+    const fake = (async () => new Response(null, { status: 204 })) as typeof fetch
+    expect(await createAccountApi({ baseUrl: '/api', fetch: fake }).emailStart('a@b.ba')).toBeNull()
   })
 })

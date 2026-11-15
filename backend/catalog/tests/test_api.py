@@ -87,3 +87,21 @@ def test_sitemap_lists_compared_products(client, imported):
     rows = client.get("/api/v1/rs/sitemap").json()
     assert len(rows) == 12
     assert set(rows[0]) == {"barcode", "name", "updated_at"}
+
+
+def test_basket_plan_only_in_chosen_stores(client, imported):
+    r = client.post(
+        "/api/v1/rs/basket/plan",
+        {"items": [{"barcode": "8600043039788", "qty": 1}], "chains": ["metro"]},
+        content_type="application/json",
+    ).json()
+    assert [c["chain"] for c in r["per_chain"]] == ["metro"]
+    assert r["unknown"] == [] and r["unavailable"] == []
+
+
+def test_product_slug_matches_the_web():
+    from catalog.slugs import product_slug
+
+    assert product_slug("8600043039788", "Keks Plazma 400g") == "8600043039788-keks-plazma-400g"
+    assert product_slug("7622202257827", "Čokolada Milka Alpine Milk 250g") == "7622202257827-cokolada-milka-alpine-milk-250g"
+    assert product_slug("12345678", "!!!") == "12345678"

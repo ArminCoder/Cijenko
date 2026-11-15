@@ -3,8 +3,7 @@ from decimal import Decimal
 
 from catalog.importer.run import run_import
 from catalog.models import CurrentPrice, ImportRun, PriceSnapshot, Product
-
-from .conftest import TODAY
+from conftest import TODAY
 
 
 def test_import_fills_products_prices_and_history(imported):

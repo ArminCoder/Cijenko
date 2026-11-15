@@ -42,7 +42,10 @@ Coming next: `apps/mobile` (Expo) on the same API and shared core.
   UTF-8 and Windows-1250, both decimal styles, store formats inside one chain and broken
   barcodes. One chain failing never stops the import; most chains failing keeps yesterday's data.
 - **Price history** is stored only when a price changes, plus the chains' monthly snapshots.
-- **API** (`/api/v1/`): config, meta, search, product, deals, basket plan. See `backend/README.md`.
+- **API** (`/api/v1/`): config, meta, search, product, deals, basket plan; sign-in and the user's
+  lists, alerts and favourite stores. See `backend/README.md`.
+- **Sign-in** without passwords: a 6-digit code by email (hashed, 10 minutes, 5 tries) or Google.
+  The website keeps tokens in httpOnly cookies behind its own server; the apps use bearer tokens.
 - **Shared core** keeps web and apps on the same rules: the basket planner, search, price
   formatting and the free/premium limits exist once.
 
@@ -71,7 +74,7 @@ npm run e2e                 # browser tests: starts the API on sample data, buil
 - [x] Shared core package for web and apps
 - [x] Django backend: import with price history, public API, admin
 - [x] Next.js web app on the new API, with browser tests on desktop and phone
-- [ ] Accounts, shopping lists and price alerts
+- [x] Accounts (email code or Google), shopping lists, favourite stores and price-drop emails, with free plan limits
 - [ ] Android and iOS apps (Expo / React Native) reading the same JSON
 - [ ] Price drop alerts for saved products
 - [ ] Store locations and opening hours
