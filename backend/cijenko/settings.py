@@ -153,5 +153,7 @@ CIJENKO_DEFAULT_COUNTRY = os.environ.get("CIJENKO_DEFAULT_COUNTRY", "rs")
 CIJENKO_FREE_HISTORY_DAYS = int(os.environ.get("CIJENKO_FREE_HISTORY_DAYS", "30"))
 # Public address of the website, for links in emails.
 CIJENKO_SITE_URL = os.environ.get("CIJENKO_SITE_URL", "http://localhost:3000").rstrip("/")
+# Optional Expo access token for push notifications (not required for the demo).
+CIJENKO_EXPO_ACCESS_TOKEN = os.environ.get("CIJENKO_EXPO_ACCESS_TOKEN", "")
 # Sample price files for tests and offline work.
 CIJENKO_FIXTURES_DIR = REPO_DIR / "fixtures"

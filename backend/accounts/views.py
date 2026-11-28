@@ -11,8 +11,15 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from . import codes, limits
-from .models import User
-from .serializers import EmailStartSerializer, EmailVerifySerializer, FavouritesSerializer, GoogleSerializer, MeSerializer
+from .models import PushDevice, User
+from .serializers import (
+    EmailStartSerializer,
+    EmailVerifySerializer,
+    FavouritesSerializer,
+    GoogleSerializer,
+    MeSerializer,
+    PushDeviceSerializer,
+)
 
 
 def _tokens(user: User) -> dict:
@@ -100,6 +107,27 @@ def me(request):
         request.user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     return Response(MeSerializer(request.user).data)
+
+
+@api_view(["POST", "DELETE"])
+@permission_classes([IsAuthenticated])
+def devices(request):
+    """Register (POST) or remove (DELETE) this phone's Expo push token for the user.
+
+    A token is unique to a device: if someone else was signed in on it before, POST
+    moves the token to the current user so alerts stop going to the old account.
+    """
+    data = PushDeviceSerializer(data=request.data)
+    data.is_valid(raise_exception=True)
+    token = data.validated_data["token"]
+    if request.method == "DELETE":
+        PushDevice.objects.filter(user=request.user, token=token).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    PushDevice.objects.update_or_create(
+        token=token,
+        defaults={"user": request.user, "platform": data.validated_data.get("platform", "")},
+    )
+    return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 @api_view(["PUT"])

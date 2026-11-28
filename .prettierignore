@@ -8,3 +8,6 @@ package-lock.json
 test-results
 playwright-report
 next-env.d.ts
+expo-env.d.ts
+# the coding-agent brief, kept as written
+CLAUDE.md

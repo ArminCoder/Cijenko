@@ -31,6 +31,15 @@ class MeSerializer(serializers.ModelSerializer):
         return [{"country": c.country_id, "slug": c.slug, "name": c.name} for c in user.favourite_chains.select_related("country")]
 
 
+class PushDeviceSerializer(serializers.Serializer):
+    token = serializers.RegexField(
+        r"^Expo(nent)?PushToken\[[^\]]+\]$",
+        max_length=256,
+        error_messages={"invalid": "Nije ispravan Expo push token."},
+    )
+    platform = serializers.ChoiceField(choices=["ios", "android"], required=False, default="")
+
+
 class FavouritesSerializer(serializers.Serializer):
     country = serializers.CharField(max_length=2)
     chains = serializers.ListField(child=serializers.SlugField(), max_length=100)

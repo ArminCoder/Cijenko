@@ -5,6 +5,7 @@ import pytest
 from django.core import mail
 from django.core.management import call_command
 
+from accounts.models import PushDevice
 from alerts.models import PriceAlert
 from catalog.models import Product
 
@@ -16,6 +17,17 @@ def run() -> str:
     out = StringIO()
     call_command("send_price_alerts", stdout=out)
     return out.getvalue()
+
+
+@pytest.fixture
+def pushes(monkeypatch):
+    """Capture the push messages the command would send instead of hitting the network."""
+    sent: list[dict] = []
+    monkeypatch.setattr(
+        "alerts.management.commands.send_price_alerts.send_expo_push",
+        lambda messages: sent.extend(messages),
+    )
+    return sent
 
 
 def drop(barcode: str, to: str):
@@ -78,3 +90,34 @@ def test_deleting_an_alert(auth, imported):
     aid = auth.post("/api/v1/me/alerts", {"barcode": PLAZMA}, format="json").json()["id"]
     assert auth.delete(f"/api/v1/me/alerts/{aid}").status_code == 204
     assert not PriceAlert.objects.exists()
+
+
+def test_push_is_sent_to_the_users_phones_on_a_drop(auth, user, imported, pushes):
+    token = "ExponentPushToken[phone-1]"
+    PushDevice.objects.create(user=user, token=token, platform="android")
+    auth.post("/api/v1/me/alerts", {"barcode": PLAZMA}, format="json")
+    drop(PLAZMA, "329.99")
+    out = run()
+    assert "1 pushes sent" in out
+    assert len(pushes) == 1
+    msg = pushes[0]
+    assert msg["to"] == token
+    assert msg["title"] == "Pojeftinilo: Keks Plazma 400g"
+    assert "329,99 RSD" in msg["body"]
+    assert msg["data"]["barcode"] == PLAZMA
+
+
+def test_no_push_when_the_user_has_no_phone(auth, imported, pushes):
+    auth.post("/api/v1/me/alerts", {"barcode": PLAZMA}, format="json")
+    drop(PLAZMA, "329.99")
+    assert "0 pushes sent" in run()
+    assert pushes == []
+
+
+def test_dry_run_sends_no_push(auth, user, imported, pushes):
+    PushDevice.objects.create(user=user, token="ExponentPushToken[phone-1]")
+    auth.post("/api/v1/me/alerts", {"barcode": PLAZMA}, format="json")
+    drop(PLAZMA, "329.99")
+    out = StringIO()
+    call_command("send_price_alerts", "--dry-run", stdout=out)
+    assert pushes == []

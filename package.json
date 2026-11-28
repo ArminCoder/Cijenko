@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "typecheck": "tsc -p packages/core && npm run typecheck -w @cijenko/web-legacy && npm run typecheck -w @cijenko/web",
+    "typecheck": "tsc -p packages/core && npm run typecheck -w @cijenko/web-legacy && npm run typecheck -w @cijenko/web && npm run typecheck -w @cijenko/mobile",
     "lint": "oxlint packages apps",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
