@@ -2,6 +2,8 @@
 // The web calls these through its own server (base "/api", tokens in httpOnly cookies);
 // the apps call the Django API directly with a bearer token.
 
+import type { ReportInput } from './listings.ts'
+
 export interface ApiUser {
   email: string
   plan: 'free' | 'premium'
@@ -124,6 +126,8 @@ export function createAccountApi({ baseUrl, getToken, fetch: f = (...a) => fetch
     alerts: () => call<ApiAlert[]>('GET', 'me/alerts'),
     setAlert: (barcode: string, targetPrice?: number | null) => call<ApiAlert>('POST', 'me/alerts', { barcode, target_price: targetPrice ?? null }),
     deleteAlert: (id: number) => call<null>('DELETE', `me/alerts/${id}`),
+    // report a price for a hand-curated category (Ogrjev, Zdravlje); goes to the admin queue
+    reportPrice: (input: ReportInput) => call<{ status: string }>('POST', 'me/price-reports', input),
   }
 }
 

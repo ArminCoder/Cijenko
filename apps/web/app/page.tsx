@@ -43,6 +43,18 @@ export default async function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="more" className="stack">
+        <h2 id="more">{t.moreCategories}</h2>
+        <div className="chips">
+          <Link href="/ogrjev" className="chip">
+            {t.ogrjev}
+          </Link>
+          <Link href="/zdravlje" className="chip">
+            {t.zdravlje}
+          </Link>
+        </div>
+      </section>
+
       <div className="two-col">
         {deals.spread.length > 0 && (
           <section aria-labelledby="gaps">

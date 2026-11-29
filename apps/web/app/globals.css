@@ -537,6 +537,18 @@ a.row:hover .row-title {
 .notice-error {
   border: 1.5px solid var(--amber-text);
 }
+.note {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  border-left: 3px solid var(--line);
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.row-stale {
+  opacity: 0.55;
+}
 .empty {
   display: flex;
   flex-direction: column;
