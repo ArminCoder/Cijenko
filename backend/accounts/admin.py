@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import LoginCode, User
+from .models import LoginCode, PushDevice, User
 
 
 @admin.register(User)
@@ -27,3 +27,10 @@ class UserAdmin(BaseUserAdmin):
 class LoginCodeAdmin(admin.ModelAdmin):
     list_display = ["email", "created_at", "expires_at", "attempts", "used"]
     readonly_fields = ["email", "code_hash", "created_at", "expires_at", "attempts", "used"]
+
+
+@admin.register(PushDevice)
+class PushDeviceAdmin(admin.ModelAdmin):
+    list_display = ["user", "platform", "token", "updated_at"]
+    search_fields = ["user__email", "token"]
+    readonly_fields = ["created_at", "updated_at"]

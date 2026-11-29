@@ -158,6 +158,16 @@ export const t = {
   listEmpty: 'Lista je prazna.',
   listToBasket: 'Prebaci u korpu',
   deleteList: 'Obriši listu',
+  // mobile app (milestone 5)
+  scanTab: 'Skener',
+  cameraPermission: 'Cijenko treba dozvolu za kameru da skenira barkod.',
+  allowCamera: 'Dozvoli kameru',
+  scanAgain: 'Skeniraj ponovo',
+  scanTypeInstead: 'Ili upiši barkod',
+  offline: 'Nema veze. Prikazujem zadnje učitano.',
+  pushOn: 'Obavijesti na telefon',
+  pushOnHint: 'Kad proizvod koji pratiš pojeftini, javimo ti i ovdje, ne samo mailom.',
+  signInForFavourites: 'Prijavi se da izabereš omiljene trgovine, praviš liste i pratiš cijene.',
 
   // hand-curated categories (Ogrjev, Zdravlje)
   moreCategories: 'Ogrjev i zdravlje',

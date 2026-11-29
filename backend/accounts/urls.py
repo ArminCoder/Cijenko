@@ -11,4 +11,5 @@ urlpatterns = [
     path("auth/logout", views.logout, name="auth-logout"),
     path("me", views.me, name="me"),
     path("me/favourites", views.favourites, name="me-favourites"),
+    path("me/devices", views.devices, name="me-devices"),
 ]

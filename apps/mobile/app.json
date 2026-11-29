@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Cijenko",
+    "slug": "cijenko",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "cijenko",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.cijenko.app"
+    },
+    "android": {
+      "package": "org.cijenko.app",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cijenko koristi kameru da skenira barkod proizvoda."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0B7A4B"
+        }
+      ]
+    ]
+  }
+}

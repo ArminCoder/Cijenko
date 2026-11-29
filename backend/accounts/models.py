@@ -46,6 +46,23 @@ class User(AbstractUser):
         return self.email
 
 
+class PushDevice(models.Model):
+    """An Expo push token for one phone. The app registers it after sign-in so price
+    alerts can also arrive as a push, not only by email."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="devices")
+    token = models.CharField(max_length=256, unique=True)
+    platform = models.CharField(max_length=16, blank=True)  # "ios" or "android"
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return f"{self.user_id} {self.platform} {self.token[:16]}"
+
+
 class LoginCode(models.Model):
     """A 6-digit code emailed for sign-in. Only a hash is stored."""
 
