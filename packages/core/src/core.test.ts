@@ -6,6 +6,7 @@ import { longDate, moneyFormatter, pct, shortDate } from './format.ts'
 import { canAdd, premiumPrice } from './limits.ts'
 import { ApiError, barcodeFromSlug, createApi, productSlug } from './api.ts'
 import { AccountError, createAccountApi } from './account.ts'
+import { isStale } from './listings.ts'
 
 describe('planBasket', () => {
   const items = [
@@ -133,5 +134,26 @@ describe('account api', () => {
   it('handles empty answers', async () => {
     const fake = (async () => new Response(null, { status: 204 })) as typeof fetch
     expect(await createAccountApi({ baseUrl: '/api', fetch: fake }).emailStart('a@b.ba')).toBeNull()
+  })
+
+  it('reports a price to the admin queue', async () => {
+    const seen: { url: string; body: unknown }[] = []
+    const fake = (async (url: string, init: RequestInit) => {
+      seen.push({ url, body: JSON.parse(String(init.body)) })
+      return new Response(JSON.stringify({ status: 'pending' }), { status: 201 })
+    }) as typeof fetch
+    const api = createAccountApi({ baseUrl: 'http://x/api/v1', getToken: () => 'tok', fetch: fake })
+    const out = await api.reportPrice({ country: 'ba', kind: 'ogrjev', item: 'pelet-tona', provider_name: 'X', price: 400 })
+    expect(out).toEqual({ status: 'pending' })
+    expect(seen[0].url).toBe('http://x/api/v1/me/price-reports')
+    expect(seen[0].body).toMatchObject({ country: 'ba', kind: 'ogrjev', item: 'pelet-tona' })
+  })
+})
+
+describe('isStale', () => {
+  const on = new Date('2026-11-29T12:00:00')
+  it('is false within the window and true past it', () => {
+    expect(isStale('2026-11-20', 30, on)).toBe(false)
+    expect(isStale('2026-10-01', 30, on)).toBe(true)
   })
 })

@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "accounts",
     "lists",
     "alerts",
+    "listings",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -115,6 +116,8 @@ REST_FRAMEWORK = {
         "anon": os.environ.get("API_ANON_RATE", "120/min"),
         # sign-in code requests per IP
         "login": os.environ.get("API_LOGIN_RATE", "20/hour"),
+        # user-submitted price reports, per account
+        "report": os.environ.get("API_REPORT_RATE", "30/hour"),
     },
 }
 
@@ -149,6 +152,11 @@ CORS_ALLOWED_ORIGINS = [o for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http:
 # The country the web and apps show by default. Switching to BiH on launch day
 # is this one setting; the apps read it from /api/v1/config.
 CIJENKO_DEFAULT_COUNTRY = os.environ.get("CIJENKO_DEFAULT_COUNTRY", "rs")
+# Hand-curated categories (Ogrjev, Zdravlje) are BiH data in KM, so they live under their own
+# country, separate from the grocery demo. Switching grocery to BiH later does not touch this.
+CIJENKO_LISTINGS_COUNTRY = os.environ.get("CIJENKO_LISTINGS_COUNTRY", "ba")
+# A listing price older than this many days is shown greyed out.
+CIJENKO_LISTINGS_STALE_DAYS = int(os.environ.get("CIJENKO_LISTINGS_STALE_DAYS", "30"))
 # Free plan: days of price history (premium sees all of it). Same number as packages/core/src/limits.ts.
 CIJENKO_FREE_HISTORY_DAYS = int(os.environ.get("CIJENKO_FREE_HISTORY_DAYS", "30"))
 # Public address of the website, for links in emails.
