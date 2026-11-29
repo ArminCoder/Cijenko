@@ -25,5 +25,5 @@ test('Zdravlje shows the price disclaimer and a service comparison', async ({ pa
 test('reporting a price asks the visitor to sign in first', async ({ page }) => {
   await page.goto('/ogrjev/pelet-tona')
   await page.getByRole('button', { name: 'Prijavi cijenu' }).click()
-  await expect(page.getByRole('link', { name: 'Prijava' })).toBeVisible()
+  await expect(page.getByText('Prijavi se da prijaviš cijenu.')).toBeVisible()
 })
