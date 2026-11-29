@@ -29,7 +29,13 @@ def _last_run(country: Country) -> ImportRun | None:
 @api_view(["GET"])
 def config(request):
     """What the web and apps should show. Switching the country here needs no app update."""
-    return Response({"country": settings.CIJENKO_DEFAULT_COUNTRY, "free_history_days": settings.CIJENKO_FREE_HISTORY_DAYS})
+    return Response(
+        {
+            "country": settings.CIJENKO_DEFAULT_COUNTRY,
+            "listings_country": settings.CIJENKO_LISTINGS_COUNTRY,
+            "free_history_days": settings.CIJENKO_FREE_HISTORY_DAYS,
+        }
+    )
 
 
 @api_view(["GET"])

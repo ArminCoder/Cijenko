@@ -1,8 +1,12 @@
 // Typed client for the Cijenko API (backend/catalog). Used by the web (server and
 // browser) and later by the apps. Field names match the API (snake_case).
 
+import type { ApiListingCatalog, ApiListingItem, ApiProvider, ListingKind } from './listings.ts'
+
 export interface ApiConfig {
   country: string
+  /** country for the hand-curated categories (Ogrjev, Zdravlje) */
+  listings_country: string
   free_history_days: number
 }
 
@@ -157,6 +161,16 @@ export function createApi({ baseUrl, init, fetch: f = fetch }: ApiOptions) {
     deals: (country: string, extra?: FetchInit) => get<ApiDeals>(`${country}/deals`, extra),
     product: (country: string, barcode: string, extra?: FetchInit) => get<ApiProduct>(`${country}/products/${encodeURIComponent(barcode)}`, extra),
     sitemap: (country: string, extra?: FetchInit) => get<ApiSitemapRow[]>(`${country}/sitemap`, extra),
+    // hand-curated categories (Ogrjev, Zdravlje)
+    listingCatalog: (country: string, kind: ListingKind, extra?: FetchInit) => get<ApiListingCatalog>(`${country}/${kind}/catalog`, extra),
+    listingProviders: (country: string, kind: ListingKind, extra?: FetchInit) => get<ApiProvider[]>(`${country}/${kind}/providers`, extra),
+    listingItem(country: string, kind: ListingKind, code: string, p: { city?: string; delivery?: boolean } = {}, extra?: FetchInit) {
+      const qs = new URLSearchParams()
+      if (p.city) qs.set('city', p.city)
+      if (p.delivery) qs.set('delivery', '1')
+      const s = qs.toString()
+      return get<ApiListingItem>(`${country}/${kind}/items/${encodeURIComponent(code)}${s ? `?${s}` : ''}`, extra)
+    },
     search(country: string, p: SearchParams = {}, extra?: FetchInit) {
       const qs = new URLSearchParams()
       if (p.q) qs.set('q', p.q)

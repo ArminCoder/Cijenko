@@ -18,4 +18,13 @@ export async function getFormat() {
   return { price: moneyFormatter(meta.locale, meta.currency), meta }
 }
 
+/** Hand-curated categories (Ogrjev, Zdravlje) use their own country (BiH, KM). */
+export const getListingsCountry = cache(async () => (await api.config()).listings_country)
+
+export const getListingsFormat = cache(async () => {
+  const country = await getListingsCountry()
+  const meta = await api.meta(country)
+  return { country, price: moneyFormatter(meta.locale, meta.currency) }
+})
+
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')

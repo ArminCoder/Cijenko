@@ -23,12 +23,14 @@ export default function Nav() {
   return (
     <>
       <nav aria-label="Glavni meni" className="topnav">
-        {[items[2], items[3], { href: '/trgovine', label: t.chains }].map((i) => (
-          <Link key={i.href} href={i.href} aria-current={isActive(path, i.href) ? 'page' : undefined}>
-            {i.label}
-            {i.href === '/korpa' && <BasketCount />}
-          </Link>
-        ))}
+        {[items[2], items[3], { href: '/ogrjev', label: t.ogrjev }, { href: '/zdravlje', label: t.zdravlje }, { href: '/trgovine', label: t.chains }].map(
+          (i) => (
+            <Link key={i.href} href={i.href} aria-current={isActive(path, i.href) ? 'page' : undefined}>
+              {i.label}
+              {i.href === '/korpa' && <BasketCount />}
+            </Link>
+          ),
+        )}
         <AccountLink />
       </nav>
       <nav aria-label="Meni" className="tabbar">
