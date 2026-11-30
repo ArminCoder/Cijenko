@@ -34,10 +34,8 @@ def start(email: str) -> None:
     code = f"{secrets.randbelow(1_000_000):06d}"
     LoginCode.objects.create(email=email, code_hash=_hash(email, code), expires_at=timezone.now() + TTL)
     send_mail(
-        subject=f"Cijenko kod za prijavu: {code}",
-        message=(
-            f"Tvoj kod za prijavu u Cijenko je {code}\n\nKod važi 10 minuta. Ako se nisi ti prijavljivao, slobodno ignoriši ovu poruku.\n\nCijenko"
-        ),
+        subject=f"Skroz kod za prijavu: {code}",
+        message=(f"Tvoj kod za prijavu u Skroz je {code}\n\nKod važi 10 minuta. Ako se nisi ti prijavljivao, slobodno ignoriši ovu poruku.\n\nSkroz"),
         from_email=None,
         recipient_list=[email],
     )
