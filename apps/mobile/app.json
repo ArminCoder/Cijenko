@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Cijenko",
+    "name": "Skroz",
     "slug": "cijenko",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -21,7 +21,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Cijenko koristi kameru da skenira barkod proizvoda."
+          "cameraPermission": "Skroz koristi kameru da skenira barkod proizvoda."
         }
       ],
       [

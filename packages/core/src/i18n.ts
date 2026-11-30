@@ -1,7 +1,7 @@
 // All UI text in one place, so the app can switch language or variant
 // (ijekavica for BiH, ekavica for Serbia) without touching components.
 export const t = {
-  appName: 'Cijenko',
+  appName: 'Skroz',
   tagline: 'Uporedi cijene u marketima, prije nego što kreneš u kupovinu.',
   searchPlaceholder: 'Traži proizvod, brend ili barkod',
   search: 'Traži',
@@ -51,8 +51,7 @@ export const t = {
   scanUnsupported: 'Ovaj preglednik ne može čitati barkod kamerom. Upiši barkod ručno.',
   typeBarcode: 'Upiši barkod',
   open: 'Otvori',
-  disclaimer:
-    'Cijene su preuzete iz zvaničnih cjenovnika koje trgovci objavljuju. Cijena na kasi je ona koja važi. Cijenko nije povezan ni sa jednom trgovinom.',
+  disclaimer: 'Cijene su preuzete iz zvaničnih cjenovnika koje trgovci objavljuju. Cijena na kasi je ona koja važi. Skroz nije povezan ni sa jednom trgovinom.',
   // web (milestone 3)
   titleTagline: 'uporedi cijene u marketima',
   metaDescription: 'Uporedi cijenu istog proizvoda u svim trgovinama. Zvanični cjenovnici, osvježeni svaki dan.',
@@ -90,10 +89,10 @@ export const t = {
   errorTitle: 'Nešto nije u redu',
   tryAgain: 'Pokušaj ponovo',
   about1:
-    'Cijenko poredi redovne i akcijske cijene istog proizvoda (po barkodu) u više trgovinskih lanaca. Ne koristi letke ni procjene, nego zvanične cjenovnike koje trgovci objavljuju.',
+    'Skroz poredi redovne i akcijske cijene istog proizvoda (po barkodu) u više trgovinskih lanaca. Ne koristi letke ni procjene, nego zvanične cjenovnike koje trgovci objavljuju.',
   about2: 'Trenutno prikazuje otvorene podatke za',
   about3: 'Podaci se osvježavaju automatski svaki dan.',
-  about4: 'Kada isti podaci postanu dostupni u Bosni i Hercegovini, Cijenko prelazi na njih.',
+  about4: 'Kada isti podaci postanu dostupni u Bosni i Hercegovini, Skroz prelazi na njih.',
   // premium
   premiumTitle: 'Ne propusti nijedno sniženje',
   premiumLead: 'Poređenje cijena ostaje besplatno. Premium ti javlja kad cijena padne.',
@@ -160,7 +159,7 @@ export const t = {
   deleteList: 'Obriši listu',
   // mobile app (milestone 5)
   scanTab: 'Skener',
-  cameraPermission: 'Cijenko treba dozvolu za kameru da skenira barkod.',
+  cameraPermission: 'Skroz treba dozvolu za kameru da skenira barkod.',
   allowCamera: 'Dozvoli kameru',
   scanAgain: 'Skeniraj ponovo',
   scanTypeInstead: 'Ili upiši barkod',

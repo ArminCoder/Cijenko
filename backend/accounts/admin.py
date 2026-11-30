@@ -12,7 +12,7 @@ class UserAdmin(BaseUserAdmin):
     filter_horizontal = ["favourite_chains", "groups", "user_permissions"]
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Cijenko", {"fields": ("premium_until", "favourite_chains", "google_sub")}),
+        ("Skroz", {"fields": ("premium_until", "favourite_chains", "google_sub")}),
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )

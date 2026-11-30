@@ -52,7 +52,7 @@ class Command(BaseCommand):
             body = (
                 "Proizvodi koje pratiš su pojeftinili:\n\n"
                 + "\n".join(lines)
-                + f"\n\nUpozorenja mijenjaš na {settings.CIJENKO_SITE_URL}/profil\n\nCijenko"
+                + f"\n\nUpozorenja mijenjaš na {settings.CIJENKO_SITE_URL}/profil\n\nSkroz"
             )
             subject = f"Pojeftinilo: {items[0].product.name}" + (f" i još {len(items) - 1}" if len(items) > 1 else "")
             if dry_run:

@@ -16,7 +16,7 @@ export async function codeFor(email: string, timeoutMs = 10_000): Promise<string
     for (const f of files) {
       const text = readFileSync(join(MAILDIR, f), 'utf8')
       if (text.includes(`To: ${email}`)) {
-        const m = text.match(/Subject: Cijenko kod za prijavu: (\d{6})/)
+        const m = text.match(/Subject: Skroz kod za prijavu: (\d{6})/)
         if (m) return m[1]
       }
     }

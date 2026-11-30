@@ -15,7 +15,7 @@ export default function PremiumPage() {
   ]
   return (
     <div className="premium">
-      <span className="pill pill-amber">Cijenko Premium</span>
+      <span className="pill pill-amber">Skroz Premium</span>
       <h1 className="page-title">{t.premiumTitle}</h1>
       <p className="lead">{t.premiumLead}</p>
       <ul className="card benefits">
