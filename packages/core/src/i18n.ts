@@ -171,6 +171,13 @@ export const t = {
   // hand-curated categories (Ogrjev, Zdravlje)
   moreCategories: 'Ogrjev i zdravlje',
   groceriesSoon: 'Poređenje cijena u marketima stiže kada podaci za BiH postanu dostupni.',
+  // akcije (promo catalog hub)
+  akcije: 'Akcije',
+  akcijeLead: 'Aktuelni katalozi i letci trgovina u BiH, na jednom mjestu.',
+  akcijeCard: 'Pogledaj aktuelne kataloge i letke trgovina.',
+  akcijeEmpty: 'Trenutno nema kataloga. Vraćamo se uskoro.',
+  openCatalog: 'Otvori katalog',
+  akcijeNote: 'Katalozi vode na stranice trgovina. Cijene i rok važenja provjeri u katalogu.',
   ogrjev: 'Ogrjev',
   ogrjevTagline: 'Uporedi cijene peleta, drva i uglja kod prodavaca.',
   zdravlje: 'Zdravlje',

@@ -86,3 +86,13 @@ export function isStale(dateSeen: string, days = 30, on: Date = new Date()): boo
   cutoff.setDate(cutoff.getDate() - days)
   return seen < new Date(cutoff.toISOString().slice(0, 10) + 'T00:00:00')
 }
+
+/** A grocery chain's current promo catalog (Akcije hub). Not barcode data. */
+export interface ApiFlyer {
+  retailer: string
+  region: string
+  title: string
+  url: string
+  valid_from: string | null
+  valid_to: string | null
+}

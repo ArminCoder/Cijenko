@@ -894,14 +894,9 @@ button.chip {
 /* Bosnia-first home: Ogrjev / Zdravlje cards */
 .home-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 12px;
   margin-top: 8px;
-}
-@media (max-width: 560px) {
-  .home-cards {
-    grid-template-columns: 1fr;
-  }
 }
 .home-card {
   display: block;

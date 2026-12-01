@@ -1,7 +1,7 @@
 // Typed client for the Cijenko API (backend/catalog). Used by the web (server and
 // browser) and later by the apps. Field names match the API (snake_case).
 
-import type { ApiListingCatalog, ApiListingItem, ApiProvider, ListingKind } from './listings.ts'
+import type { ApiFlyer, ApiListingCatalog, ApiListingItem, ApiProvider, ListingKind } from './listings.ts'
 
 export interface ApiConfig {
   country: string
@@ -164,6 +164,8 @@ export function createApi({ baseUrl, init, fetch: f = fetch }: ApiOptions) {
     // hand-curated categories (Ogrjev, Zdravlje)
     listingCatalog: (country: string, kind: ListingKind, extra?: FetchInit) => get<ApiListingCatalog>(`${country}/${kind}/catalog`, extra),
     listingProviders: (country: string, kind: ListingKind, extra?: FetchInit) => get<ApiProvider[]>(`${country}/${kind}/providers`, extra),
+    /** grocery chains' current promo catalogs (Akcije hub) */
+    akcije: (country: string, extra?: FetchInit) => get<ApiFlyer[]>(`${country}/akcije`, extra),
     listingItem(country: string, kind: ListingKind, code: string, p: { city?: string; delivery?: boolean } = {}, extra?: FetchInit) {
       const qs = new URLSearchParams()
       if (p.city) qs.set('city', p.city)
