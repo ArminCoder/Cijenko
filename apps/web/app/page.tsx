@@ -13,6 +13,10 @@ export default function Home() {
 
       <section aria-label="Kategorije" className="stack">
         <div className="home-cards">
+          <Link href="/akcije" className="card home-card">
+            <h2>{t.akcije}</h2>
+            <p className="muted">{t.akcijeCard}</p>
+          </Link>
           <Link href="/ogrjev" className="card home-card">
             <h2>{t.ogrjev}</h2>
             <p className="muted">{t.ogrjevTagline}</p>

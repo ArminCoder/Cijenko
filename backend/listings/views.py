@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from django.conf import settings
-from django.db.models import Count, Min
+from django.db.models import Count, Min, Q
 from django.shortcuts import get_object_or_404
 from django.utils.text import slugify
 from django.utils.timezone import localdate
@@ -14,8 +14,8 @@ from rest_framework.throttling import UserRateThrottle
 
 from catalog.models import Country
 
-from .models import Kind, ListingCategory, ListingItem, Offer, Provider
-from .serializers import ListingItemSerializer, OfferSerializer, ProviderSerializer, ReportSerializer
+from .models import Flyer, Kind, ListingCategory, ListingItem, Offer, Provider
+from .serializers import FlyerSerializer, ListingItemSerializer, OfferSerializer, ProviderSerializer, ReportSerializer
 
 
 class ReportRateThrottle(UserRateThrottle):
@@ -133,3 +133,12 @@ def report(request):
         submitted_by=request.user,
     )
     return Response({"status": "pending"}, status=201)
+
+
+@api_view(["GET"])
+def akcije(request, country):
+    """Current promo catalogs (flyers) across chains. Expired ones are hidden."""
+    c = _country(country)
+    today = localdate()
+    flyers = Flyer.objects.filter(country=c, active=True).filter(Q(valid_to__isnull=True) | Q(valid_to__gte=today))
+    return Response(FlyerSerializer(flyers, many=True).data)

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from .models import Kind, ListingItem, Offer, Provider
+from .models import Flyer, Kind, ListingItem, Offer, Provider
 
 
 class ProviderSerializer(serializers.ModelSerializer):
@@ -50,3 +50,9 @@ class ReportSerializer(serializers.Serializer):
         if not data.get("provider") and not data.get("provider_name"):
             raise serializers.ValidationError("Navedi prodavca (slug) ili ime novog prodavca.")
         return data
+
+
+class FlyerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Flyer
+        fields = ["retailer", "region", "title", "url", "valid_from", "valid_to"]

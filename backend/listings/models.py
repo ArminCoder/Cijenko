@@ -145,3 +145,43 @@ class Offer(models.Model):
         from datetime import timedelta
 
         return self.date_seen < today - timedelta(days=days)
+
+
+class Flyer(models.Model):
+    """A grocery chain's promotional catalog (akcija / letak).
+
+    Not barcode price data: a dated link to a chain's current flyer, for the
+    Akcije hub. BiH grocers publish only promo catalogs (mostly PDF, per region)
+    and no per-item web prices, so until the country opens price data this is
+    what a shopper can get in one place. `retailer` is a plain name, not a
+    catalog.Chain, because these carry no products to compare by barcode.
+    """
+
+    country = models.ForeignKey(Country, on_delete=models.PROTECT, related_name="flyers")
+    retailer = models.CharField(max_length=60)  # "Bingo", "Konzum", "Hoše"
+    region = models.CharField(max_length=60, blank=True)  # city/region; "" = whole country
+    title = models.CharField(max_length=160)
+    url = models.URLField(max_length=400)  # the flyer itself (PDF or page)
+    valid_from = models.DateField(null=True, blank=True)
+    valid_to = models.DateField(null=True, blank=True)
+    source_url = models.URLField(max_length=400, blank=True)  # index page it was found on
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["country", "retailer", "url"], name="uniq_flyer")]
+        ordering = ["retailer", "-valid_from", "title"]
+
+    def __str__(self) -> str:
+        return f"{self.retailer}: {self.title}"
+
+    def is_current(self, today=None) -> bool:
+        from django.utils import timezone
+
+        today = today or timezone.localdate()
+        if self.valid_to and self.valid_to < today:
+            return False
+        if self.valid_from and self.valid_from > today:
+            return False
+        return True

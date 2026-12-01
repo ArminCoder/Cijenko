@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [meta, products, ogrjev, zdravlje] = await Promise.all([getMeta(), api.sitemap(country), listingUrls('ogrjev'), listingUrls('zdravlje')])
   return [
     { url: `${siteUrl}/`, changeFrequency: 'daily', priority: 1 },
-    { url: `${siteUrl}/trgovine`, changeFrequency: 'daily' },
+    { url: `${siteUrl}/akcije`, changeFrequency: 'daily' },
     ...meta.categories.map((c) => ({ url: `${siteUrl}/kategorija/${c.code}`, changeFrequency: 'daily' as const })),
     ...ogrjev,
     ...zdravlje,

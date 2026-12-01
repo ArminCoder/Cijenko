@@ -8,6 +8,7 @@ import Icon, { type IconName } from './Icon'
 
 const items: { href: string; label: string; icon: IconName }[] = [
   { href: '/', label: t.home, icon: 'home' },
+  { href: '/akcije', label: t.akcije, icon: 'tag' },
   { href: '/ogrjev', label: t.ogrjev, icon: 'flame' },
   { href: '/zdravlje', label: t.zdravlje, icon: 'heart' },
   { href: '/profil', label: t.profile, icon: 'user' },
@@ -21,6 +22,9 @@ export default function Nav() {
   return (
     <>
       <nav aria-label="Glavni meni" className="topnav">
+        <Link href="/akcije" aria-current={isActive(path, '/akcije') ? 'page' : undefined}>
+          {t.akcije}
+        </Link>
         <Link href="/ogrjev" aria-current={isActive(path, '/ogrjev') ? 'page' : undefined}>
           {t.ogrjev}
         </Link>

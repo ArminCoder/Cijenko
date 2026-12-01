@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import ListingCategory, ListingItem, Offer, Provider
+from .models import Flyer, ListingCategory, ListingItem, Offer, Provider
 
 
 class OfferInline(admin.TabularInline):
@@ -56,3 +56,23 @@ class OfferAdmin(admin.ModelAdmin):
     def reject(self, request, queryset):
         n = queryset.update(status=Offer.Status.REJECTED)
         self.message_user(request, f"Odbijeno: {n}")
+
+
+@admin.register(Flyer)
+class FlyerAdmin(admin.ModelAdmin):
+    list_display = ["retailer", "title", "region", "valid_from", "valid_to", "active", "url"]
+    list_filter = ["country", "retailer", "active", "region"]
+    list_editable = ["title", "region", "valid_from", "valid_to", "active"]
+    search_fields = ["retailer", "title", "url"]
+    date_hierarchy = "valid_from"
+    actions = ["activate", "deactivate"]
+
+    @admin.action(description="Prikaži izabrane kataloge")
+    def activate(self, request, queryset):
+        n = queryset.update(active=True)
+        self.message_user(request, f"Prikazano: {n}")
+
+    @admin.action(description="Sakrij izabrane kataloge")
+    def deactivate(self, request, queryset):
+        n = queryset.update(active=False)
+        self.message_user(request, f"Sakriveno: {n}")
