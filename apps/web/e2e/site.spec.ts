@@ -2,20 +2,17 @@ import { expect, test } from '@playwright/test'
 
 const PLAZMA = '/proizvod/8600043039788-keks-plazma-400g'
 
-test('home shows the biggest price gaps and the categories', async ({ page }) => {
+test('home leads with the Ogrjev and Zdravlje categories', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ista korpa. Niža cijena.')
-  await expect(page.getByText('12 proizvoda')).toBeVisible()
-  const gaps = page.getByRole('region', { name: 'Najveće razlike između trgovina' })
-  await expect(gaps.getByRole('link').first()).toContainText('−37%')
-  await page.getByRole('link', { name: /Ulja i masti/ }).click()
-  await expect(page).toHaveURL(/\/kategorija\/15$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ulja i masti')
-  await expect(page.getByRole('link', { name: /Ulje Dijamant/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uporedi cijene. Uštedi.')
+  const cards = page.locator('.home-cards')
+  await expect(cards.getByRole('heading', { name: 'Ogrjev' })).toBeVisible()
+  await cards.getByRole('link', { name: /Zdravlje/ }).click()
+  await expect(page).toHaveURL(/\/zdravlje$/)
 })
 
 test('search finds a product and its page shows prices cheapest first', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/trazi')
   await page.getByRole('searchbox').fill('plazma 400')
   await page.getByRole('searchbox').press('Enter')
   await expect(page).toHaveURL(/\/trazi\?q=plazma\+400/)
@@ -73,6 +70,6 @@ test('phones get the bottom tab bar', async ({ page, isMobile }) => {
   await page.goto('/')
   const tabs = page.getByRole('navigation', { name: 'Meni' })
   await expect(tabs).toBeVisible()
-  await tabs.getByRole('link', { name: 'Korpa' }).click()
-  await expect(page).toHaveURL(/\/korpa$/)
+  await tabs.getByRole('link', { name: 'Ogrjev' }).click()
+  await expect(page).toHaveURL(/\/ogrjev$/)
 })

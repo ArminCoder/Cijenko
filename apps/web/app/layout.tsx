@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap header-inner">
             <Link href="/" className="logo">
               <span className="logo-mark" aria-hidden="true">
-                C
+                S
               </span>
               {t.appName}
             </Link>

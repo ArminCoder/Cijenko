@@ -57,8 +57,8 @@ export const t = {
   metaDescription: 'Uporedi cijenu istog proizvoda u svim trgovinama. Zvanični cjenovnici, osvježeni svaki dan.',
   metaCompare: 'Uporedi cijene po trgovinama i vidi kretanje cijene.',
   skipToContent: 'Preskoči na sadržaj',
-  heroTitle: 'Ista korpa. Niža cijena.',
-  heroLead: 'Uporedi cijenu istog proizvoda u svim trgovinama. Cijene dolaze iz zvaničnih cjenovnika i osvježavaju se svaki dan.',
+  heroTitle: 'Uporedi cijene. Uštedi.',
+  heroLead: 'Cijene ogrjeva i zdravstvenih usluga u Bosni i Hercegovini, na jednom mjestu. Cijene u marketima uskoro.',
   bestSalesHint: 'Akcije iz zvaničnih cjenovnika, sa datumom do kad važe.',
   elsewhereUpTo: 'drugdje do',
   results: 'rezultata',
@@ -170,6 +170,7 @@ export const t = {
 
   // hand-curated categories (Ogrjev, Zdravlje)
   moreCategories: 'Ogrjev i zdravlje',
+  groceriesSoon: 'Poređenje cijena u marketima stiže kada podaci za BiH postanu dostupni.',
   ogrjev: 'Ogrjev',
   ogrjevTagline: 'Uporedi cijene peleta, drva i uglja kod prodavaca.',
   zdravlje: 'Zdravlje',

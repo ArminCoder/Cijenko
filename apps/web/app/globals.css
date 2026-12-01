@@ -890,3 +890,39 @@ button.chip {
 .account-card strong {
   overflow-wrap: anywhere;
 }
+
+/* Bosnia-first home: Ogrjev / Zdravlje cards */
+.home-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.home-card {
+  display: block;
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.1s ease,
+    background 0.1s ease;
+}
+.home-card:hover {
+  background: var(--card-hover, var(--card));
+  transform: translateY(-2px);
+}
+.home-card h2 {
+  margin: 0 0 6px;
+}
+.home-card p {
+  margin: 0;
+}
+.home-soon {
+  margin-top: 24px;
+  text-align: center;
+}
