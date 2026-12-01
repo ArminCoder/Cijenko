@@ -50,6 +50,8 @@ const paths = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
+  flame: <path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-2-1-4-2-5 0 2-1 3-2 3 1-3-1-6-2-9z" />,
+  heart: <path d="M12 20s-7-4.2-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.8 12 20 12 20z" />,
 }
 
 export type IconName = keyof typeof paths
