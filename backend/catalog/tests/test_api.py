@@ -8,6 +8,13 @@ def test_config_names_the_active_country(client, settings):
     assert client.get("/api/v1/config").json()["country"] == "ba"
 
 
+def test_config_reports_coming_soon(client, settings):
+    settings.CIJENKO_COMING_SOON = False
+    assert client.get("/api/v1/config").json()["coming_soon"] is False
+    settings.CIJENKO_COMING_SOON = True
+    assert client.get("/api/v1/config").json()["coming_soon"] is True
+
+
 def test_meta_lists_chains_and_categories(client, imported):
     m = client.get("/api/v1/rs/meta").json()
     assert m["currency"] == "RSD"

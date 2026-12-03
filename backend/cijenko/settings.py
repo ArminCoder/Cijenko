@@ -159,6 +159,9 @@ CIJENKO_LISTINGS_COUNTRY = os.environ.get("CIJENKO_LISTINGS_COUNTRY", "ba")
 CIJENKO_LISTINGS_STALE_DAYS = int(os.environ.get("CIJENKO_LISTINGS_STALE_DAYS", "30"))
 # Free plan: days of price history (premium sees all of it). Same number as packages/core/src/limits.ts.
 CIJENKO_FREE_HISTORY_DAYS = int(os.environ.get("CIJENKO_FREE_HISTORY_DAYS", "30"))
+# "Coming soon" mode. While on, the website shows only the landing page and hides the rest,
+# until public BiH price data is available. Turning it off needs only this env change + API restart.
+CIJENKO_COMING_SOON = os.environ.get("CIJENKO_COMING_SOON", "0").strip().lower() in ("1", "true", "yes", "on")
 # Public address of the website, for links in emails.
 CIJENKO_SITE_URL = os.environ.get("CIJENKO_SITE_URL", "http://localhost:3000").rstrip("/")
 # Optional Expo access token for push notifications (not required for the demo).

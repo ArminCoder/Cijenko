@@ -8,6 +8,8 @@ export interface ApiConfig {
   /** country for the hand-curated categories (Ogrjev, Zdravlje) */
   listings_country: string
   free_history_days: number
+  /** while true, the website shows only the coming-soon landing */
+  coming_soon: boolean
 }
 
 export interface ApiChain {

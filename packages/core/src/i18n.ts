@@ -52,6 +52,14 @@ export const t = {
   typeBarcode: 'Upiši barkod',
   open: 'Otvori',
   disclaimer: 'Cijene su preuzete iz zvaničnih cjenovnika koje trgovci objavljuju. Cijena na kasi je ona koja važi. Skroz nije povezan ni sa jednom trgovinom.',
+  // coming-soon landing (while CIJENKO_COMING_SOON is on)
+  soonLead: 'Uporedi cijene namirnica u svim marketima u Bosni i Hercegovini, na jednom mjestu.',
+  soonKicker: 'Uskoro',
+  soonText: 'Pripremamo Skroz za javne podatke o maloprodajnim cijenama u BiH. Čim podaci postanu dostupni, uporedićeš cijene i uštedjeti na svakoj kupovini.',
+  soonAppsTitle: 'Mobilna aplikacija',
+  soonAppStore: 'Uskoro na App Store',
+  soonGooglePlay: 'Uskoro na Google Play',
+  soonBack: 'Vrati se uskoro. Radimo na tome.',
   // web (milestone 3)
   titleTagline: 'uporedi cijene u marketima',
   metaDescription: 'Uporedi cijenu istog proizvoda u svim trgovinama. Zvanični cjenovnici, osvježeni svaki dan.',
