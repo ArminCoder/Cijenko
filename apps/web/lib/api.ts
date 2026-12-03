@@ -11,6 +11,10 @@ export const api = createApi({
 /** Which country to show comes from the backend, so switching to BiH needs no web redeploy. */
 export const getCountry = cache(async () => (await api.config()).country)
 
+/** While on, the whole site shows only the coming-soon landing. Driven by the backend, so
+ * turning it off on launch day needs only an API env change, not a web rebuild. */
+export const getComingSoon = cache(async () => (await api.config()).coming_soon)
+
 export const getMeta = cache(async (): Promise<ApiMeta> => api.meta(await getCountry()))
 
 export async function getFormat() {

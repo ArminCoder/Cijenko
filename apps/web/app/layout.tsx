@@ -1,8 +1,9 @@
 import { t } from '@cijenko/core'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
+import ComingSoon from '@/components/ComingSoon'
 import Nav from '@/components/Nav'
-import { siteUrl } from '@/lib/api'
+import { getComingSoon, siteUrl } from '@/lib/api'
 import { tokensCss } from '@/lib/tokens-css'
 import './globals.css'
 
@@ -20,7 +21,8 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const comingSoon = await getComingSoon()
   return (
     <html lang="bs">
       <head>
@@ -33,29 +35,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: tokensCss }} />
       </head>
       <body>
-        <a href="#main" className="skip">
-          {t.skipToContent}
-        </a>
-        <header className="site-header">
-          <div className="wrap header-inner">
-            <Link href="/" className="logo">
-              <span className="logo-mark" aria-hidden="true">
-                S
-              </span>
-              {t.appName}
-            </Link>
-            <Nav />
-          </div>
-        </header>
-        <main id="main" className="wrap main">
-          {children}
-        </main>
-        <footer className="wrap footer">
-          <p>{t.disclaimer}</p>
-          <p>
-            <Link href="/trgovine">{t.chains}</Link> · <Link href="/o-projektu">{t.about}</Link> · <Link href="/premium">Premium</Link>
-          </p>
-        </footer>
+        {comingSoon ? (
+          <ComingSoon />
+        ) : (
+          <>
+            <a href="#main" className="skip">
+              {t.skipToContent}
+            </a>
+            <header className="site-header">
+              <div className="wrap header-inner">
+                <Link href="/" className="logo">
+                  <span className="logo-mark" aria-hidden="true">
+                    S
+                  </span>
+                  {t.appName}
+                </Link>
+                <Nav />
+              </div>
+            </header>
+            <main id="main" className="wrap main">
+              {children}
+            </main>
+            <footer className="wrap footer">
+              <p>{t.disclaimer}</p>
+              <p>
+                <Link href="/trgovine">{t.chains}</Link> · <Link href="/o-projektu">{t.about}</Link> · <Link href="/premium">Premium</Link>
+              </p>
+            </footer>
+          </>
+        )}
       </body>
     </html>
   )
