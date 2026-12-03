@@ -60,6 +60,9 @@ export const t = {
   soonAppStore: 'Uskoro na App Store',
   soonGooglePlay: 'Uskoro na Google Play',
   soonBack: 'Vrati se uskoro. Radimo na tome.',
+  // ad slot (reserved placement; hidden for Premium)
+  adLabel: 'Oglas',
+  adPlaceholder: 'Ovdje će stajati oglasi. Premium ih uklanja.',
   // web (milestone 3)
   titleTagline: 'uporedi cijene u marketima',
   metaDescription: 'Uporedi cijenu istog proizvoda u svim trgovinama. Zvanični cjenovnici, osvježeni svaki dan.',
