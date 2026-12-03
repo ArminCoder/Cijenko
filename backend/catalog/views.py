@@ -35,6 +35,7 @@ def config(request):
             "listings_country": settings.CIJENKO_LISTINGS_COUNTRY,
             "free_history_days": settings.CIJENKO_FREE_HISTORY_DAYS,
             "coming_soon": settings.CIJENKO_COMING_SOON,
+            "ads_enabled": settings.CIJENKO_ADS_ENABLED,
         }
     )
 
