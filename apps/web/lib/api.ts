@@ -15,6 +15,9 @@ export const getCountry = cache(async () => (await api.config()).country)
  * turning it off on launch day needs only an API env change, not a web rebuild. */
 export const getComingSoon = cache(async () => (await api.config()).coming_soon)
 
+/** Master switch for ad slots. Off until there is real content and traffic. */
+export const getAdsEnabled = cache(async () => (await api.config()).ads_enabled)
+
 export const getMeta = cache(async (): Promise<ApiMeta> => api.meta(await getCountry()))
 
 export async function getFormat() {

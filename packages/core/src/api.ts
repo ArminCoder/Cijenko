@@ -10,6 +10,8 @@ export interface ApiConfig {
   free_history_days: number
   /** while true, the website shows only the coming-soon landing */
   coming_soon: boolean
+  /** master switch for ad slots; off until there is real content and traffic (Premium hides ads too) */
+  ads_enabled: boolean
 }
 
 export interface ApiChain {

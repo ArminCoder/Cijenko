@@ -15,6 +15,13 @@ def test_config_reports_coming_soon(client, settings):
     assert client.get("/api/v1/config").json()["coming_soon"] is True
 
 
+def test_config_reports_ads_enabled(client, settings):
+    settings.CIJENKO_ADS_ENABLED = False
+    assert client.get("/api/v1/config").json()["ads_enabled"] is False
+    settings.CIJENKO_ADS_ENABLED = True
+    assert client.get("/api/v1/config").json()["ads_enabled"] is True
+
+
 def test_meta_lists_chains_and_categories(client, imported):
     m = client.get("/api/v1/rs/meta").json()
     assert m["currency"] == "RSD"
